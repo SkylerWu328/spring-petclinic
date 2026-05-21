@@ -52,8 +52,12 @@
           <dd th:text="${pet.name}"></dd>
           <dt th:text="#{birthDate}">Birth Date</dt>
           <dd th:text="${#temporals.format(pet.birthDate, 'yyyy-MM-dd')}"></dd>
+          <dt>Age</dt>
+          <dd th:text="${pet.age != null ? pet.age + ' years' : 'Not available'}"></dd>
           <dt th:text="#{type}">Type</dt>
           <dd th:text="${pet.type}"></dd>
+          <dt>Surgery History</dt>
+          <dd th:text="${#strings.hasText(pet.surgeryHistory) ? pet.surgeryHistory : 'Not recorded'}"></dd>
         </dl>
       </td>
       <td valign="top">

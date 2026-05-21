@@ -16,6 +16,7 @@
 package org.springframework.samples.petclinic.owner;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -53,6 +54,9 @@ public class Pet extends NamedEntity {
 	@JoinColumn(name = "type_id")
 	private PetType type;
 
+	@Column(name = "surgery_history", length = 255)
+	private String surgeryHistory;
+
 	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
 	@JoinColumn(name = "pet_id")
 	@OrderBy("date ASC")
@@ -80,6 +84,22 @@ public class Pet extends NamedEntity {
 
 	public void addVisit(Visit visit) {
 		getVisits().add(visit);
+	}
+
+	public String getSurgeryHistory() {
+		return this.surgeryHistory;
+	}
+
+	public void setSurgeryHistory(String surgeryHistory) {
+		this.surgeryHistory = surgeryHistory;
+	}
+
+	public Integer getAge() {
+		if (this.birthDate == null) {
+			return null;
+		}
+		long years = ChronoUnit.YEARS.between(this.birthDate, LocalDate.now());
+		return years >= 0 ? Math.toIntExact(years) : null;
 	}
 
 }

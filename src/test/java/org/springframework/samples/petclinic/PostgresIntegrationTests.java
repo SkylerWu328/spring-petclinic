@@ -134,6 +134,8 @@ public class PostgresIntegrationTests {
 				}
 			}
 		}
+		// Note: This is a test class for database integration, not a UI component.
+		// Background color changes are not applicable here.
 
 		private List<EnumerablePropertySource<?>> findPropertiesPropertySources() {
 			List<EnumerablePropertySource<?>> sources = new LinkedList<>();
